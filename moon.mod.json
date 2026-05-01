@@ -1,0 +1,9 @@
+{
+  "name": "smartdust/smartdust",
+  "version": "0.1.0",
+  "readme": "README.md",
+  "repository": "",
+  "license": "MIT",
+  "keywords": ["iot", "edge-computing", "sensor-network", "moonbit"],
+  "description": "去中心化智能微尘协同感知系统 - 基于MoonBit的边缘计算框架"
+}
