@@ -1,0 +1,8 @@
+{
+  "import": [
+    { "path": "@moonbit/math", "alias": "math" },
+    { "path": "@moonbit/random", "alias": "random" },
+    { "path": "@moonbit/array", "alias": "array" },
+    { "path": "@moonbit/hashmap", "alias": "hashmap" }
+  ]
+}
