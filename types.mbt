@@ -79,17 +79,6 @@ pub enum AlertSeverity {
   Emergency
 } derive(Debug, Eq, Hash, Ord)
 
-pub struct Task {
-  task_id: String
-  task_type: TaskType
-  priority: Int
-  status: TaskStatus
-  assigned_node: Option<String>
-  parameters: HashMap[String, String]
-  created_at: Int64
-  deadline: Option<Int64>
-} derive(Debug)
-
 pub enum TaskType {
   DataCollection
   DataProcessing

@@ -104,8 +104,10 @@ pub fn create_smart_dust_node(
   let node_cap = create_node_capability(
     node_id,
     1.0,
-    1.0,
-    1.0,
+    4,
+    512.0,
+    1024.0,
+    100.0,
     [DataCollection, DataProcessing, AnomalyDetection, ModelInference]
   )
   scheduler = register_node(scheduler, node_cap)
@@ -222,7 +224,17 @@ pub fn create_alert_task(alert: Alert, timestamp: Int64) -> Task {
   })
   params.insert("description", alert.description)
   
-  create_task(Communication, 9, params, timestamp, None)
+  let priority = match alert.severity {
+    Emergency => RealTime,
+    Critical => Highest,
+    Warning => High,
+    Info => Normal,
+  }
+  
+  let resources = create_medium_task_resource()
+  let deps: Array<TaskDependency> = []
+  
+  create_task(Communication, priority, params, timestamp, None, resources, deps, 3)
 }
 
 pub fn create_data_collection_task(node_id: String, timestamp: Int64) -> Task {
@@ -230,14 +242,20 @@ pub fn create_data_collection_task(node_id: String, timestamp: Int64) -> Task {
   params.insert("node_id", node_id)
   params.insert("action", "collect")
   
-  create_task(DataCollection, 5, params, timestamp, None)
+  let resources = create_light_task_resource()
+  let deps: Array<TaskDependency> = []
+  
+  create_task(DataCollection, Normal, params, timestamp, None, resources, deps, 3)
 }
 
 pub fn create_analysis_task(timestamp: Int64) -> Task {
   let mut params: HashMap<String, String> = @hashmap.new()
   params.insert("analysis_type", "anomaly")
   
-  create_task(DataProcessing, 6, params, timestamp, None)
+  let resources = create_medium_task_resource()
+  let deps: Array<TaskDependency> = []
+  
+  create_task(DataProcessing, High, params, timestamp, None, resources, deps, 3)
 }
 
 pub fn run_simulation_step(

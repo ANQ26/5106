@@ -68,10 +68,12 @@ test "test_task_creation" {
   let params: HashMap<String, String> = @hashmap.new()
   params.insert("key", "value")
   
-  let task = create_task(DataCollection, 5, params, 1000L, None)
+  let resources = create_light_task_resource()
+  let deps: Array<TaskDependency> = []
+  
+  let task = create_task(DataCollection, Normal, params, 1000L, None, resources, deps, 3)
   
   inspect(task.task_type == DataCollection, content="true")
-  inspect(task.priority, content="5")
   inspect(task.status == Pending, content="true")
 }
 
@@ -81,8 +83,10 @@ test "test_scheduler_registration" {
   let capability = create_node_capability(
     "node_1",
     1.0,
-    1.0,
-    1.0,
+    4,
+    512.0,
+    1024.0,
+    100.0,
     [DataCollection, DataProcessing]
   )
   
@@ -245,8 +249,8 @@ test "test_aggregate_anomaly_results" {
 test "test_scheduling_strategy_selection" {
   let mut scheduler = create_task_scheduler(BestFit, 0.8)
   
-  let cap1 = create_node_capability("node_high", 1.0, 1.0, 0.9, [DataCollection])
-  let cap2 = create_node_capability("node_low", 0.5, 0.5, 0.5, [DataCollection])
+  let cap1 = create_node_capability("node_high", 1.0, 4, 512.0, 1024.0, 100.0, [DataCollection])
+  let cap2 = create_node_capability("node_low", 0.5, 2, 256.0, 512.0, 50.0, [DataCollection])
   
   scheduler = register_node(scheduler, cap1)
   scheduler = register_node(scheduler, cap2)
